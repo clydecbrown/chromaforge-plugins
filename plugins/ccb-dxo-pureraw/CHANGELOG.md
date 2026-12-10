@@ -12,6 +12,11 @@
 - **PureRAW 4, 5, 7, 8 and 9 are no longer declared.** This plug-in hasn't seen them, so it doesn't offer them.
 - **Allow DxO PureRAW again after updating:** the PureRAW entry changes, so Chromaforge asks for it again. Until you
   allow it in Plug-in Manager ▸ ccb: Edit in DxO PureRAW ▸ Permissions, Send Selected Photos says it isn't allowed.
+- **Quitting during a send is handled as stopping the wait.** A Chromaforge that tells plug-ins it is quitting ends
+  the wait on Quit Anyway with its own status. The plug-in then adds nothing and makes no catalog call while the app
+  closes, as for ✕: PureRAW keeps running, and the DNGs it makes from that send aren't added. Import them from their
+  DxO folders, or send the photos again once PureRAW has closed. Older Chromaforge versions end the wait on Quit
+  Anyway as ✕ does, so nothing changes there.
 
 ## [0.2.1] - 2026-11-24
 

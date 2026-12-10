@@ -69,6 +69,16 @@ pub fn end(host: &mut impl Host, req: &Request) -> Result<Value, String> {
             ));
             return Ok(tally.reply());
         }
+        // Quit Anyway: PureRAW is still running, so there are no finished results, and the hook has only a
+        // short window before the app closes the library. Log and return, with no catalog or file call. The
+        // plug-in's log ends with the app, so the README says the same for anyone who never sees this line.
+        "quit" => {
+            host.log(&format!(
+                "Chromaforge is quitting, so it stopped waiting for {PROGRAM_NAME}. {PROGRAM_NAME} keeps running, but the DNGs it makes from this \
+                 send won't be added to the library: import them from their DxO folders, or send the photos again once it's closed."
+            ));
+            return Ok(tally.reply());
+        }
         other => {
             host.log(&format!("Waiting for {PROGRAM_NAME} ended without an answer ({other}). Nothing was added."));
             return Ok(tally.reply());

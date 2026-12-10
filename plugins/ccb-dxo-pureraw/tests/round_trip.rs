@@ -157,6 +157,50 @@ fn stopping_the_wait_adds_nothing_even_when_results_are_there() {
 }
 
 #[test]
+fn quitting_the_app_adds_nothing_calls_no_host_and_says_where_the_dngs_go() {
+    let mut h = FakeHost::new("rt-quit");
+    let a = h.raw("a.dng");
+    send(&mut h, &ids(&[&a])).unwrap();
+    let run = h.last_run().clone();
+    // results are there, as they would be read for an `exited` run
+    fake_pureraw::run(&run.args, &run.tmp, Mode::Process).unwrap();
+    let req = h.end_request("quit");
+    let calls = h.calls;
+    let reply = end(&mut h, &req).unwrap();
+    assert_eq!((reply["added"].as_u64(), reply["updated"].as_u64()), (Some(0), Some(0)), "{reply}");
+    assert_eq!(reply["failed"], json!([]), "{reply}");
+    assert!(h.adds.is_empty(), "nothing is added while the app quits");
+    assert_eq!(h.calls, calls, "no host call in the quit window: no library.add, photo.inspect or read of the run's folder");
+    let s = summary(&h);
+    for part in [
+        "Chromaforge is quitting",
+        "DxO PureRAW keeps running",
+        "won't be added to the library",
+        "import them from their DxO folders",
+        "send the photos again",
+    ] {
+        assert!(s.contains(part), "the line says {part:?}: {s}");
+    }
+    assert!(!s.contains("without an answer"), "not the line for an unknown status: {s}");
+    assert!(!s.contains('/'), "no paths: {s}");
+    assert!(s.len() < 2048, "under the host's line limit: {} bytes", s.len());
+}
+
+#[test]
+fn an_unknown_end_status_still_gets_the_generic_line() {
+    for status in ["failed", "something-newer"] {
+        let mut h = FakeHost::new(&format!("rt-status-{status}"));
+        let a = h.raw("a.dng");
+        send(&mut h, &ids(&[&a])).unwrap();
+        let req = h.end_request(status);
+        let reply = end(&mut h, &req).unwrap();
+        assert_eq!(reply["added"], 0);
+        let s = summary(&h);
+        assert!(s.contains(&format!("ended without an answer ({status})")) && s.contains("Nothing was added"), "{s}");
+    }
+}
+
+#[test]
 fn sending_a_photo_again_keeps_one_stacked_version_read_again() {
     let mut h = stacking("rt-again");
     let a = h.raw("a.CR3");

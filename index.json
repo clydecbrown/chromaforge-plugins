@@ -1,24 +1,21 @@
 {
   "ccb-dxo-pureraw": {
-    "changelog": "https://github.com/clydecbrown/chromaforge-plugins/blob/ccb-dxo-pureraw-v0.2.1/plugins/ccb-dxo-pureraw/CHANGELOG.md",
+    "changelog": "https://github.com/clydecbrown/chromaforge-plugins/blob/ccb-dxo-pureraw-v0.3.0/plugins/ccb-dxo-pureraw/CHANGELOG.md",
     "id": "io.github.clydecbrown.dxo-pureraw",
-    "name": "ccb: Edit in DxO PureRAW",
-    "notes": "The log is the whole record. Every reply Send Selected Photos shows you (nothing selected, DxO PureRAW not installed or not allowed, too many photos, nothing it could send, and the send itself with the album reason and the photos left out) is also a line in the plug-in's log…",
+    "notes": "Allow DxO PureRAW again after updating: the list of PureRAW versions the plug-in may start changes, so Chromaforge asks for it again. Until you allow it in Plug-in Manager ▸ ccb: Edit in DxO PureRAW ▸ Permissions, Send Selected Photos says it isn't allowed. DxO PureRAW 6 is…",
     "permissions": [
       "catalog",
       "libraryAdd",
       "programs"
     ],
-    "releases": "https://github.com/clydecbrown/chromaforge-plugins/releases?q=ccb-dxo-pureraw-v&expanded=true",
     "requires": [
       "programs",
       "libraryAdd",
       "settings"
     ],
-    "sha256": "520a03667fee138cef7ca57d9bd34c121a8751a87b8895202a7822a3d267ec1b",
-    "tag": "ccb-dxo-pureraw-v0.2.1",
-    "url": "https://github.com/clydecbrown/chromaforge-plugins/releases/download/ccb-dxo-pureraw-v0.2.1/ccb-dxo-pureraw-0.2.1.wasm",
-    "version": "0.2.1"
+    "sha256": "f73acc48bc31f7f8661c7e93c446f57c8590020995a582ff085c11630a53f4ff",
+    "url": "https://github.com/clydecbrown/chromaforge-plugins/releases/download/ccb-dxo-pureraw-v0.3.0/ccb-dxo-pureraw-0.3.0.wasm",
+    "version": "0.3.0"
   },
   "format": 1
 }

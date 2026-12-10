@@ -32,6 +32,9 @@ pub const MANIFEST: &str = concat!(
     env!("CARGO_PKG_VERSION"),
     r#"", "description": "Sends raw photos to DxO PureRAW and adds the DNGs it makes to the album you sent them from.",
   "author": "Clyde C Brown",
+  "license": ""#,
+    env!("CARGO_PKG_LICENSE"),
+    r#"",
   "requires": ["programs", "libraryAdd", "settings"],
   "updateUrl": "https://raw.githubusercontent.com/clydecbrown/chromaforge-plugins/index/index.json",
   "permissions": {
@@ -149,6 +152,15 @@ mod tests {
         );
         let requires = m["requires"].as_array().unwrap();
         assert!(!requires.iter().any(|r| r == "updates"), "a Chromaforge without update checks must still install it");
+    }
+
+    #[test]
+    fn the_manifest_names_the_cargo_licence_without_requiring_about() {
+        let m: Value = serde_json::from_str(MANIFEST).unwrap();
+        assert_eq!(m["license"], env!("CARGO_PKG_LICENSE"), "the manifest says what Cargo.toml says");
+        assert_eq!(m["license"], "GPL-3.0-or-later", "the repository's licence, as an SPDX id");
+        let requires = m["requires"].as_array().unwrap();
+        assert!(!requires.iter().any(|r| r == "about"), "a Chromaforge without the About tab must still install it");
     }
 
     #[test]

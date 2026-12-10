@@ -12,8 +12,8 @@ versions and releases, and `plugins/README.md` explains how to add a plug-in.
   (`lcc-plugin-sdk` in `Cargo.toml`), not at Chromaforge's latest `main`. What a plug-in may call, its permissions
   and its budgets are all defined there.
 - **Bumping the SDK `rev` is a review first.** Read `git diff <old>..<new> -- crates/plugins sdk/` in Chromaforge
-  for changes to the ABI, the host calls and the permissions. Then bump, and run `cargo xtask ci`. Bump
-  `plugin-stamp` to the same `rev` (a test checks they match).
+  for changes to the ABI, the host calls, the permissions and the SDK's licence. Then bump, and run `cargo xtask ci`.
+  Bump `plugin-stamp` to the same `rev` (a test checks they match), and the `rev` the README's Licence section names.
 - **Host features not merged yet:** build with `CHROMAFORGE_SDK=<Chromaforge checkout> cargo xtask …`, never
   by editing the SDK dependency or adding a `[patch]` to a tracked file. `xtask` patches each build and puts
   `Cargo.lock` back; plain `cargo` commands don't see the override.
@@ -68,6 +68,8 @@ of a batch's files but not the rest.
 - **The version comes from Cargo:** the manifest reads `env!("CARGO_PKG_VERSION")`, never a version typed into it.
   `cargo xtask plugin` and `release` enforce it: they read the stamped manifest and fail when its `version` differs
   from `Cargo.toml`, or when it has no string `id` and `version`.
+- **So does the licence:** the manifest's `license` reads `env!("CARGO_PKG_LICENSE")`, and a test checks it. Don't
+  put `about` in `requires` for it: a Chromaforge without the About tab ignores the key and must still install.
 
 ## Clean-room and licences
 
@@ -78,8 +80,11 @@ of a batch's files but not the rest.
   accessibility automation). It goes to whatever window is in front: the user's terminal or another app.
 - **Never use Adobe assets** (icons, images, fonts, presets, profiles, LUTs, sample photos), not even
   open-licensed ones. Observing Lightroom's behaviour is fine; copying its assets is not.
-- **No GPL, LGPL, AGPL or MPL code or dependencies.** The repository is MIT. A plug-in that needs another licence
-  carries its own `LICENSE` and sets `license` in its `Cargo.toml`.
+- **The repository is GPL-3.0-or-later** (`LICENSE`), as Chromaforge is. Code and dependencies must be under a
+  licence compatible with it, for example MIT, BSD-2-Clause or BSD-3-Clause (not BSD-4-Clause), Apache-2.0, ISC,
+  Zlib, Unlicense, CC0, Unicode-3.0, LGPL, MPL-2.0 (unless marked incompatible with secondary licences), GPL-3.0 or
+  GPL-2.0-or-later. AGPL, SSPL, GPL-2.0-only, "non-commercial" terms and code with no licence stay out. A plug-in
+  that needs another licence carries its own `LICENSE` and sets `license` in its `Cargo.toml`.
 - **No licence headers in source files.** Licensing lives in `Cargo.toml`, `LICENSE` and per-folder notes.
 - **Every asset or fixture is our own work, CC0 or permissively licensed**, with its source and licence noted next
   to it (`fixtures/README.md`). When in doubt about a licence, don't use the asset.

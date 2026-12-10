@@ -5,7 +5,7 @@ back what it makes. Each DNG PureRAW makes is added to the library, in the album
 its original (or stacked on it, if you prefer: see [Settings](#settings)).
 
 Not affiliated with, endorsed by or supported by DxO. DxO and DxO PureRAW are trademarks of DxO Labs. You need your
-own copy of DxO PureRAW: version 3 or 2 (see [Versions](#versions)).
+own copy of DxO PureRAW: version 6, 3 or 2 (see [Versions](#versions)).
 
 Releases: [`ccb-dxo-pureraw` releases](https://github.com/clydecbrown/chromaforge-plugins/releases?q=ccb-dxo-pureraw-v&expanded=true).
 It needs Chromaforge v26.44.2 or later (plug-in programs, settings and `library.add`); an older Chromaforge refuses to
@@ -136,5 +136,5 @@ instead. Don't attach PureRAW's own logs: they hold your licence details.
 
 ## Licence
 
-GPL-3.0-or-later ([`LICENSE`](../../LICENSE)), from the release after 0.2.1 on. Versions up to 0.2.1 were released under
+GPL-3.0-or-later ([`LICENSE`](../../LICENSE)), from 0.3.0 on. Versions up to 0.2.1 were released under
 MIT and stay so. The manifest says `GPL-3.0-or-later`, which Chromaforge shows on the plug-in's About tab.

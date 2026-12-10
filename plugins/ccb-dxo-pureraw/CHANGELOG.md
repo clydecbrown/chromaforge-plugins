@@ -1,7 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [0.3.0] - 2026-12-09
 
+- **Allow DxO PureRAW again after updating:** the list of PureRAW versions the plug-in may start changes, so
+  Chromaforge asks for it again. Until you allow it in Plug-in Manager ▸ ccb: Edit in DxO PureRAW ▸ Permissions, Send
+  Selected Photos says it isn't allowed.
 - **DxO PureRAW 6 is offered**, and tested. Its bundle id is `com.dxo-labs.PureRAWv6.standalone`, with a capital RAW,
   which is how DxO spells it and what Chromaforge looks it up by. It is started with PureRAW 3's arguments and writes its
   results list as `dxo-imported-files-PureRAWv6`. Checked on PureRAW 6.9 with runs of the order, names, fail, bad, empty,
@@ -10,8 +13,8 @@
 - **No experimental versions.** A version is offered only once it's tested. Automatic starts the newest version installed,
   and the plug-in no longer marks any version as experimental or asks you to report one.
 - **PureRAW 4, 5, 7, 8 and 9 are no longer declared.** This plug-in hasn't seen them, so it doesn't offer them.
-- **Allow DxO PureRAW again after updating:** the PureRAW entry changes, so Chromaforge asks for it again. Until you
-  allow it in Plug-in Manager ▸ ccb: Edit in DxO PureRAW ▸ Permissions, Send Selected Photos says it isn't allowed.
+- **No Version dialog.** Send Selected Photos starts the PureRAW the plug-in's settings choose (PureRAW version,
+  Automatic by default) without asking first.
 - **Quitting during a send is handled as stopping the wait.** A Chromaforge that tells plug-ins it is quitting ends
   the wait on Quit Anyway with its own status. The plug-in then adds nothing and makes no catalog call while the app
   closes, as for ✕: PureRAW keeps running, and the DNGs it makes from that send aren't added. Import them from their
@@ -19,6 +22,8 @@
   Anyway as ✕ does, so nothing changes there.
 - **Licensed GPL-3.0-or-later**, as Chromaforge is, from this release on. 0.2.1 and earlier stay MIT, as they were
   released. The manifest names the licence, so the plug-in's About tab shows it.
+- **serde_json 1.0.157**, which the plug-in uses to read Chromaforge's replies and its own run record: it fixes
+  RUSTSEC-2026-0649, RUSTSEC-2026-0650 (parsing untrusted input could overflow the stack) and RUSTSEC-2026-0659.
 
 ## [0.2.1] - 2026-11-24
 

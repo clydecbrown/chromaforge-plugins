@@ -174,5 +174,10 @@ Each plug-in has a label named like its folder, and the issue templates ask whic
 
 ## Licence
 
-MIT (`LICENSE`). A plug-in that needs another licence carries its own `LICENSE` in its folder and sets
-`license` in its `Cargo.toml`.
+GPL-3.0-or-later (`LICENSE`), as Chromaforge is. Releases made before the change to this licence stay MIT, as they
+were published; each plug-in's changelog says from which version on it is GPL-3.0-or-later. A plug-in that needs
+another licence carries its own `LICENSE` in its folder and sets `license` in its `Cargo.toml`.
+
+The plug-ins are built on Chromaforge's plug-in SDK (`lcc-plugin-sdk`, and `plugin-stamp` for `xtask`), which is
+MIT, at the `rev` the workspace `Cargo.toml` pins (`e5ffd32be6839e407c285eadd2501cea15ecc08d`). Every dependency a
+plug-in links is under a licence compatible with GPL-3.0-or-later (`AGENTS.md`, Clean-room and licences).

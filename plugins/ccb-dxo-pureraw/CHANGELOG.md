@@ -17,6 +17,8 @@
   closes, as for ✕: PureRAW keeps running, and the DNGs it makes from that send aren't added. Import them from their
   DxO folders, or send the photos again once PureRAW has closed. Older Chromaforge versions end the wait on Quit
   Anyway as ✕ does, so nothing changes there.
+- **Licensed GPL-3.0-or-later**, as Chromaforge is, from this release on. 0.2.1 and earlier stay MIT, as they were
+  released. The manifest names the licence, so the plug-in's About tab shows it.
 
 ## [0.2.1] - 2026-11-24
 

@@ -64,5 +64,5 @@ lowercase, never `CCB:`.
 
 `cargo xtask plugin <name>` checks the layout and builds the wasm.
 
-A plug-in that needs another licence than the repository's MIT carries its own `LICENSE` in its folder and
-sets `license` in its `Cargo.toml`.
+A plug-in that needs another licence than the repository's GPL-3.0-or-later carries its own `LICENSE` in its
+folder and sets `license` in its `Cargo.toml`.

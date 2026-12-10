@@ -6,7 +6,7 @@ members = ["crates/*", "plugins/*", "tools/*", "xtask"]
 
 [workspace.package]
 edition = "2024"
-license = "MIT"
+license = "GPL-3.0-or-later"
 repository = "https://github.com/clydecbrown/chromaforge-plugins"
 publish = false
 

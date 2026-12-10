@@ -133,3 +133,8 @@ Open a [bug report](https://github.com/clydecbrown/chromaforge-plugins/issues/ne
 them from there after the message has gone. (Chromaforge can ask the plug-in twice before a send, so a refusal can appear twice.) To report how a PureRAW version went, use the
 [PureRAW version report](https://github.com/clydecbrown/chromaforge-plugins/issues/new?template=pureraw-version-report.yml)
 instead. Don't attach PureRAW's own logs: they hold your licence details.
+
+## Licence
+
+GPL-3.0-or-later ([`LICENSE`](../../LICENSE)), from the release after 0.2.1 on. Versions up to 0.2.1 were released under
+MIT and stay so. The manifest says `GPL-3.0-or-later`, which Chromaforge shows on the plug-in's About tab.

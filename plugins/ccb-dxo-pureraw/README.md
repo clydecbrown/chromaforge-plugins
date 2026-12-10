@@ -73,7 +73,8 @@ Good to know:
   more, send them in parts, each once PureRAW has closed. Every DNG is added when PureRAW is done, and a plug-in's
   call has a time limit, so a bigger send could stop partway.
 - **One send at a time.** While PureRAW is open from a send, the next one waits. ✕ on the run's row in the activity
-  list stops waiting: PureRAW keeps running, but what it makes from that send isn't added.
+  list stops waiting: PureRAW keeps running, but what it makes from that send isn't added. Quitting Chromaforge while
+  it waits does the same. Import those DNGs from their DxO folders, or send the photos again once PureRAW has closed.
 - PureRAW drops a new batch while it's already open from another app (Lightroom Classic's DxO plug-in, say). The
   summary says so when that seems to have happened: close that window and send again.
 - macOS only for now. The plug-in passes PureRAW a Lightroom version that doesn't exist, which keeps PureRAW from

@@ -139,11 +139,10 @@ top-level entry whose `id` equals the plug-in's manifest `id`, under any key, ov
 ```json
 {
   "format": 1,
-  "<name>": { "name": "…", "id": "io.example.name", "version": "0.1.0", "tag": "<name>-v0.1.0",
+  "<name>": { "id": "io.example.name", "version": "0.1.0",
               "url": "…/<name>-0.1.0.wasm", "sha256": "…", "requires": ["settings"],
               "permissions": ["catalog", "programs"], "notes": "…",
-              "changelog": "…/blob/<name>-v0.1.0/plugins/<name>/CHANGELOG.md",
-              "releases": "…/releases?q=<name>-v&expanded=true" }
+              "changelog": "…/blob/<name>-v0.1.0/plugins/<name>/CHANGELOG.md" }
 }
 ```
 
@@ -159,8 +158,9 @@ read from the built module, never typed by hand:
   280 characters, cut on a word boundary with `…`. An entry is replaced whole by each release, so notes, `requires`
   and `permissions` never carry over from an earlier version. `release` already needs a changelog section for the
   version; if the section reduces to nothing, the entry has no `notes` and `index` says so.
-- `changelog` links the plug-in's `CHANGELOG.md` at the release's tag; `releases` is still the list of releases.
-- `format` stays 1: only fields were added, and entries from before them are read as they were.
+- `changelog` links the plug-in's `CHANGELOG.md` at the release's tag.
+- An entry holds only what the app's update check reads.
+- `format` stays 1: the app ignores fields it doesn't read, so older entries are read as they were.
 
 ## CI
 

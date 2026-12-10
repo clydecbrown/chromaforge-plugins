@@ -682,15 +682,12 @@ fn update_index(index: &mut Value, record: &Value, repo: &str) -> Result<()> {
     plugins.insert(
         plugin.to_string(),
         json!({
-            "name": record["name"],
             "id": id,
             "version": field("version")?,
             "requires": list("requires")?,
             "permissions": list("permissions")?,
-            "tag": tag,
             "url": format!("https://github.com/{repo}/releases/download/{tag}/{file}"),
             "sha256": field("sha256")?,
-            "releases": format!("https://github.com/{repo}/releases?q={plugin}-v&expanded=true"),
             "changelog": format!("https://github.com/{repo}/blob/{tag}/plugins/{plugin}/CHANGELOG.md"),
         }),
     );
@@ -768,17 +765,26 @@ mod tests {
     }
 
     #[test]
-    fn an_index_entry_carries_the_manifest_fields_and_the_changelog_link() {
+    fn an_index_entry_carries_only_the_fields_the_update_check_reads() {
         let mut index = Value::Null;
         update_index(&mut index, &full_rec("pureraw", "0.2.0"), "o/r").unwrap();
         let e = &index["pureraw"];
         assert_eq!(index["format"], 1);
         assert_eq!(e["id"], "io.example.pureraw");
+        assert_eq!(e["version"], "0.2.0");
+        assert_eq!(e["sha256"], "ab");
+        assert_eq!(e["url"], "https://github.com/o/r/releases/download/pureraw-v0.2.0/pureraw-0.2.0.wasm");
         assert_eq!(e["requires"], json!(["settings"]));
         assert_eq!(e["permissions"], json!(["catalog", "programs"]));
         assert_eq!(e["notes"], "Faster sends.");
         assert_eq!(e["changelog"], "https://github.com/o/r/blob/pureraw-v0.2.0/plugins/pureraw/CHANGELOG.md");
-        assert!(e["releases"].is_string(), "the existing link stays");
+        let mut keys: Vec<&str> = e.as_object().unwrap().keys().map(String::as_str).collect();
+        keys.sort_unstable();
+        assert_eq!(
+            keys,
+            ["changelog", "id", "notes", "permissions", "requires", "sha256", "url", "version"],
+            "an entry has the fields the app's update check reads, and no name, tag or releases"
+        );
     }
 
     #[test]
@@ -794,6 +800,21 @@ mod tests {
         assert_eq!(e["requires"], json!([]), "a requires the new version no longer has is gone");
         assert_eq!(e["permissions"], json!(["catalog"]));
         assert!(e.get("notes").is_none(), "an earlier version's notes don't stay");
+    }
+
+    #[test]
+    fn an_index_from_before_keeps_its_old_fields_until_that_plugin_releases() {
+        let old = |p: &str| {
+            json!({"name": "O", "id": format!("io.example.{p}"), "version": "0.1.0", "tag": format!("{p}-v0.1.0"),
+            "url": "u", "sha256": "ab", "releases": "r", "changelog": "c"})
+        };
+        let mut index = json!({"format": 1, "pureraw": old("pureraw"), "other": old("other")});
+        update_index(&mut index, &full_rec("pureraw", "0.2.0"), "o/r").unwrap();
+        for k in ["name", "tag", "releases"] {
+            assert!(index["pureraw"].get(k).is_none(), "the released plug-in's entry is replaced whole and loses {k}");
+            assert!(index["other"].get(k).is_some(), "another plug-in's entry keeps {k} until its own release");
+        }
+        assert_eq!(index["pureraw"]["version"], "0.2.0");
     }
 
     #[test]
